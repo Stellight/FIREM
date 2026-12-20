@@ -1,6 +1,6 @@
 # FIREM 使用与开发指南
 
-[返回主页](README.md) · [English](README.en.md)
+[返回主页](README.md) · [图文使用说明](docs/USER-GUIDE.zh-CN.md) · [English](README.en.md)
 
 [Code signing policy](CODE_SIGNING.md) · [Privacy policy](PRIVACY.md) · [安装与卸载](#installation-and-removal) · [更新公钥](packaging/update-public-key.hex)
 

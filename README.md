@@ -9,7 +9,7 @@
     <a href="https://github.com/Stellight/FIREM/actions/workflows/signpath-preview.yml"><img alt="Windows review build" src="https://github.com/Stellight/FIREM/actions/workflows/signpath-preview.yml/badge.svg?branch=main"></a>
     <a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/license-Apache_2.0-495D68"></a>
   </p>
-  <p><strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="https://github.com/Stellight/FIREM/releases/tag/v1.0.0-rc.14">下载 RC14</a> · <a href="https://github.com/Stellight/FIREM/issues">反馈问题</a></p>
+  <p><strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="docs/USER-GUIDE.zh-CN.md">图文使用说明</a> · <a href="https://github.com/Stellight/FIREM/releases/tag/v1.0.0-rc.14">下载 RC14</a> · <a href="https://github.com/Stellight/FIREM/issues">反馈问题</a></p>
 </div>
 
 几个月后重新打开一个项目，哪个虚拟环境还在用？依赖和清单差了几个版本？FIREM 把项目、运行时和已安装的包放在同一个本地工作台里，让你在修改环境前先看清差异。

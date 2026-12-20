@@ -9,7 +9,7 @@
     <a href="https://github.com/Stellight/FIREM/actions/workflows/signpath-preview.yml"><img alt="Windows review build" src="https://github.com/Stellight/FIREM/actions/workflows/signpath-preview.yml/badge.svg?branch=main"></a>
     <a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/license-Apache_2.0-495D68"></a>
   </p>
-  <p><a href="README.md">简体中文</a> · <strong>English</strong> · <a href="https://github.com/Stellight/FIREM/releases/tag/v1.0.0-rc.14">Download RC14</a> · <a href="https://github.com/Stellight/FIREM/issues">Report an issue</a></p>
+  <p><a href="README.md">简体中文</a> · <strong>English</strong> · <a href="docs/USER-GUIDE.zh-CN.md">Illustrated guide (中文)</a> · <a href="https://github.com/Stellight/FIREM/releases/tag/v1.0.0-rc.14">Download RC14</a> · <a href="https://github.com/Stellight/FIREM/issues">Report an issue</a></p>
 </div>
 
 Returning to a project after a few months? Find its virtual environment, compare installed packages with the manifest and review what would change before you run a fix. FIREM keeps the project library and dependency index on your PC.
