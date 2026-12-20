@@ -1,6 +1,6 @@
 # Code signing policy
 
-FIREM is preparing an application to the [SignPath Foundation](https://signpath.org/). No Foundation certificate has been issued to this project. The current local RC14 test packages do not have an Authenticode publisher signature. A review build is not a public release.
+FIREM is preparing an application to the [SignPath Foundation](https://signpath.org/). No Foundation certificate has been issued to this project. The RC14 pre-release packages do not have an Authenticode publisher signature. A review build is not a public release.
 
 ## People and approvals
 
