@@ -1,0 +1,74 @@
+<Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Width="960" Height="456" Background="White" Padding="44,32" TextElement.Foreground="#20343D" TextElement.FontFamily="Segoe UI, Microsoft YaHei UI" TextElement.FontSize="15" UseLayoutRounding="True">
+  <StackPanel>
+    <DockPanel>
+      <TextBlock DockPanel.Dock="Right" Text="桌面配色草案    /    01" Foreground="#596D75" VerticalAlignment="Center"/>
+      <TextBlock FontWeight="SemiBold" FontSize="24">FIREM<Run FontWeight="Normal" FontSize="16" Foreground="#596D75">　开发环境管理器</Run></TextBlock>
+    </DockPanel>
+    <UniformGrid Columns="5" Margin="-6,28,-6,27">
+      <StackPanel Margin="6,0">
+        <Border Background="#FFFFFF" CornerRadius="8" Height="64" BorderBrush="#DCE6E8" BorderThickness="1"/>
+        <DockPanel Margin="0,10,0,0">
+          <TextBlock DockPanel.Dock="Right" Foreground="#596D75" FontFamily="Consolas" FontSize="14" VerticalAlignment="Center">#FFFFFF</TextBlock>
+          <TextBlock>白</TextBlock>
+        </DockPanel>
+      </StackPanel>
+      <StackPanel Margin="6,0">
+        <Border Background="#4DB2BF" CornerRadius="8" Height="64"/>
+        <DockPanel Margin="0,10,0,0">
+          <TextBlock DockPanel.Dock="Right" Foreground="#596D75" FontFamily="Consolas" FontSize="14" VerticalAlignment="Center">#4DB2BF</TextBlock>
+          <TextBlock>主青色</TextBlock>
+        </DockPanel>
+      </StackPanel>
+      <StackPanel Margin="6,0">
+        <Border Background="#076A75" CornerRadius="8" Height="64"/>
+        <DockPanel Margin="0,10,0,0">
+          <TextBlock DockPanel.Dock="Right" Foreground="#596D75" FontFamily="Consolas" FontSize="14" VerticalAlignment="Center">#076A75</TextBlock>
+          <TextBlock>深青</TextBlock>
+        </DockPanel>
+      </StackPanel>
+      <StackPanel Margin="6,0">
+        <Border Background="#F4ACC4" CornerRadius="8" Height="64"/>
+        <DockPanel Margin="0,10,0,0">
+          <TextBlock DockPanel.Dock="Right" Foreground="#596D75" FontFamily="Consolas" FontSize="14" VerticalAlignment="Center">#F4ACC4</TextBlock>
+          <TextBlock>虹膜粉</TextBlock>
+        </DockPanel>
+      </StackPanel>
+      <StackPanel Margin="6,0">
+        <Border Background="#94C6E7" CornerRadius="8" Height="64"/>
+        <DockPanel Margin="0,10,0,0">
+          <TextBlock DockPanel.Dock="Right" Foreground="#596D75" FontFamily="Consolas" FontSize="14" VerticalAlignment="Center">#94C6E7</TextBlock>
+          <TextBlock>晶蓝</TextBlock>
+        </DockPanel>
+      </StackPanel>
+    </UniformGrid>
+    <Border BorderBrush="#DCE6E8" BorderThickness="1" CornerRadius="12" Height="193">
+      <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="176"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Border BorderBrush="#E4EBED" BorderThickness="0,0,1,0" Padding="14,19">
+          <StackPanel>
+            <Border Background="#E6F6F7" CornerRadius="7" Padding="13,10" BorderThickness="3,0,0,0" BorderBrush="#4DB2BF"><TextBlock Foreground="#076A75" FontWeight="SemiBold">项目库</TextBlock></Border>
+            <TextBlock Margin="16,15,0,0" Foreground="#596D75">发现项目</TextBlock>
+            <TextBlock Margin="16,22,0,0" Foreground="#596D75">资源中心</TextBlock>
+          </StackPanel>
+        </Border>
+        <StackPanel Grid.Column="1" Margin="28,20">
+          <DockPanel>
+            <Border DockPanel.Dock="Right" Background="#076A75" CornerRadius="7" Padding="18,9"><TextBlock Foreground="White">扫描工作区</TextBlock></Border>
+            <TextBlock FontWeight="SemiBold" FontSize="20" VerticalAlignment="Center">项目库</TextBlock>
+          </DockPanel>
+          <Border Height="1" Background="#E4EBED" Margin="0,16,0,0"/>
+          <DockPanel Margin="0,15,0,0">
+            <TextBlock DockPanel.Dock="Right" FontSize="14" Foreground="#596D75">Python 3.12</TextBlock>
+            <Ellipse Fill="#F4ACC4" Width="8" Height="8" Margin="0,0,12,0"/>
+            <TextBlock FontWeight="SemiBold">atlas-api</TextBlock>
+          </DockPanel>
+          <DockPanel Margin="0,15,0,0">
+            <TextBlock DockPanel.Dock="Right" FontSize="14" Foreground="#596D75">Node.js 22</TextBlock>
+            <Ellipse Fill="#94C6E7" Width="8" Height="8" Margin="0,0,12,0"/>
+            <TextBlock FontWeight="SemiBold">studio-web</TextBlock>
+          </DockPanel>
+        </StackPanel>
+      </Grid>
+    </Border>
+  </StackPanel>
+</Border>

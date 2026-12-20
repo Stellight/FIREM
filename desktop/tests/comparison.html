@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>FIREM · RC9 桌面实测</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0 auto; max-width:1120px; padding:5vw 3vw; color:#e9e9f1; background:#121318; font:14px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif; font-variant-numeric:tabular-nums }
+header, .modes, .row { display:flex; align-items:center; gap:14px; flex-wrap:wrap }
+header { justify-content:space-between }
+small { letter-spacing:2px; color:#bba1ff; font-weight:bold }
+h1 { margin:6px 0 0; font-size:clamp(25px,4vw,36px) }
+h2 { font-size:17px; margin:0 0 12px }
+p { color:#acadc1; margin:8px 0 20px }
+button { font:inherit; color:inherit; border:1px solid #393945; border-radius:8px; padding:8px 16px; background:#202128; cursor:pointer }
+button[aria-pressed=true] { color:#201336; background:#bba1ff; border-color:#cdbaff; font-weight:600 }
+section { margin:22px 0; padding:24px; border:1px solid #2b2c35; border-radius:14px; background:#1a1b21; overflow:auto }
+.row { flex-wrap:nowrap; margin:18px 0 }
+.row span { width:120px }
+.row strong { width:92px; text-align:right }
+.track { flex:1; position:relative; background:#2b2c35; border-radius:4px; height:20px }
+.track i { display:block; height:100%; border-radius:4px; background:#b49bff }
+.track::after { content:''; position:absolute; left:var(--limit); top:-7px; height:34px; border-left:2px dashed #dbfd83 }
+table { width:100%; border-collapse:collapse; text-align:right; white-space:nowrap }
+th,td { padding:12px 9px; border-bottom:1px solid #30303b }
+th { color:#adadbf; font-weight:500 }
+th:first-child, td:first-child { text-align:left }
+article { margin-bottom:16px; color:#9899ab }
+b { color:#dbfd83 }
+@media(max-width:600px){section{padding:12px}.row{gap:6px}.row span{width:75px}.row strong{width:80px}}
+</style>
+<header>
+<div><small>FIREM　/　1.0 RC9</small><h1>桌面性能对照</h1></div>
+<div class="modes"><button aria-pressed="true" data-mode="manual">手动模式</button><button aria-pressed="false" data-mode="tray">托盘监听</button></div>
+</header>
+<p id="subtitle"></p>
+<section><h2>活跃进程树工作集峰值</h2><article>竖线标记 <b>200 MB</b> 目标。两种模式使用相同刻度。</article><div id="bars"></div></section>
+<section>
+<h2>首屏与本地搜索</h2>
+<table><thead><tr><th>桌面</th><th>首屏 ms</th><th>内存中位 MB</th><th>搜索中位 ms</th><th>搜索 P95 ms</th><th>CPU 秒</th><th>测量秒数</th><th>采样数</th></tr></thead><tbody></tbody></table>
+</section>
+<article>从启动到首个项目可由 Windows UI Automation 读取，计为首屏。搜索含清空操作及自动化开销。CPU 秒为测量期间所有已跟踪进程消耗的处理器时间之和。</article>
+<article>独立启动各界面，使用相同版本的 Rust 服务和等量隔离样例。工作集按进程相加，可能重复计算共享页，短暂峰值可能落在采样间隔内。MB 按一百万字节计算。WPF 默认使用软件渲染，自动模式由 WPF 自行选择。WebView2 单独启动时不含 WPF 宿主。</article>
+<script>
+const results = /*METRICS*/[];
+const max = Math.max(250, Math.ceil(Math.max(...results.map(r=>r.peakMB))/50)*50);
+const colors = {WPF:'#bb9dff', 'WPF-auto':'#827ad8', WinForms:'#8bc4ff', WebView2:'#ecba76'};
+function show(mode) {
+  const rows=results.filter(r=>r.mode===mode);
+  const bars=document.querySelector('#bars'), table=document.querySelector('tbody');
+  bars.replaceChildren(); table.replaceChildren();
+  document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+  document.querySelector('#subtitle').textContent='1,000 个项目　·　100,000 条依赖　·　每轮 '+rows[0].edits+' 次搜索与清空';
+  for(const r of rows) {
+    const title=r.engine==='WPF-auto'?'WPF 自动':r.engine;
+    const row=document.createElement('div');
+    row.className='row';
+    row.innerHTML='<span></span><div class="track"><i></i></div><strong></strong>';
+    row.querySelector('span').textContent=title;
+    row.querySelector('strong').textContent=r.peakMB.toFixed(1)+' MB';
+    row.style.setProperty('--limit',20000/max+'%');
+    const bar=row.querySelector('i');
+    bar.style.background=colors[r.engine];
+    bar.style.width=r.peakMB*100/max+'%';
+    bars.append(row);
+    const tr=table.insertRow();
+    for(const v of [title,r.firstPageMs,r.medianMB,r.medianMs,r.p95Ms,r.cpuSeconds,r.durationSeconds,r.samples]) tr.insertCell().textContent=v;
+  }
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.dataset.mode));
+if(results.length)show('manual');
+</script>
+</html>

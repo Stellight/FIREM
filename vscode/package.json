@@ -1,0 +1,44 @@
+{
+  "name": "firem-readonly",
+  "displayName": "FIREM 只读助手",
+  "description": "查询已授权项目的环境与依赖诊断",
+  "version": "0.7.0",
+  "publisher": "firem-local",
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "files": [
+    "extension.js",
+    "README.md"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "firem.connect",
+        "title": "FIREM 连接桌面工作区"
+      },
+      {
+        "command": "firem.projects",
+        "title": "FIREM 查询项目与环境"
+      },
+      {
+        "command": "firem.diagnose",
+        "title": "FIREM 诊断依赖"
+      },
+      {
+        "command": "firem.disconnect",
+        "title": "FIREM 清除本机连接"
+      }
+    ]
+  }
+}

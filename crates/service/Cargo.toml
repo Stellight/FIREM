@@ -1,0 +1,29 @@
+[package]
+name = "firem-service"
+version = "1.0.0-rc.14"
+edition = "2021"
+publish = false
+license = "Apache-2.0"
+
+[dependencies]
+ring = '0.17'
+semver = '1'
+flate2 = "1"
+notify = {version="8.2",default-features=false}
+url = "2"
+regex = "1"
+ureq = {version="2.12",default-features=false,features=["tls"]}
+sha2 = "0.10"
+firem-core = { path = "../core" }
+serde.workspace = true
+serde_json.workspace = true
+rusqlite = { version = "0.32", features = ["bundled"] }
+uuid = { version = "=1.18.1", features = ["v4"] }
+toml = { version = "0.9", default-features = false, features = ["parse", "std", "serde"] }
+pep440_rs = "0.7"
+node-semver = "2"
+serde_yaml_ng = "0.10"
+
+[target.'cfg(windows)'.dependencies]
+windows-service = "0.8"
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem","Win32_Security_Cryptography","Win32_Security","Win32_System_Threading","Win32_UI_WindowsAndMessaging","Win32_Graphics_Gdi","Win32_System_DataExchange"] }

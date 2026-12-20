@@ -1,0 +1,22 @@
+{
+  "productName": "FIREM",
+  "version": "1.0.0-rc.9",
+  "identifier": "dev.firem.desktop",
+  "build": { "frontendDist": "../dist" },
+  "app": {
+    "windows": [
+      {
+        "title": "FIREM · 开发环境管理器",
+        "width": 1180,
+        "height": 780,
+        "minWidth": 860,
+        "minHeight": 580,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+    }
+  },
+  "bundle": { "active": false }
+}

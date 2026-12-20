@@ -1,0 +1,3 @@
+ALTER TABLE projects ADD COLUMN tags TEXT NOT NULL DEFAULT '[]';
+ALTER TABLE projects ADD COLUMN favorite INTEGER NOT NULL DEFAULT 0;
+PRAGMA user_version = 2;
